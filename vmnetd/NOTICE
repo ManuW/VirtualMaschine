@@ -1,0 +1,5 @@
+vmnetd
+Copyright (c) 2026 AI MaWe
+
+This project was inspired by and uses design patterns from socket_vmnet
+(https://github.com/lima-vm/socket_vmnet), licensed under the Apache License 2.0.

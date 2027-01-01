@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ManuW/vmnetd/main/config.schema.json",
+  "title": "vmnetd network configuration",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional reference to this JSON Schema file."
+    },
+    "name": {
+      "type": "string",
+      "default": "hostonly",
+      "description": "Network instance name. Used for socket file names and LaunchDaemon label."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["host-only", "shared", "bridged"],
+      "default": "host-only",
+      "description": "vmnet mode."
+    },
+    "bridgeInterface": {
+      "type": ["string", "null"],
+      "description": "Required for bridged mode (e.g. en0)."
+    },
+    "subnet": {
+      "type": "string",
+      "default": "192.168.168.0",
+      "description": "IPv4 subnet address. Informational: vmnet derives the network from gateway and mask; a mismatch is logged as a warning."
+    },
+    "mask": {
+      "type": "string",
+      "default": "255.255.255.0",
+      "description": "IPv4 subnet mask."
+    },
+    "gateway": {
+      "type": "string",
+      "default": "192.168.168.1",
+      "description": "Host/gateway IPv4 address (vmnet start address). The DHCP pool begins one address above it. Not used in bridged mode."
+    },
+    "dhcpStart": {
+      "type": ["string", "null"],
+      "deprecated": true,
+      "description": "Ignored (accepted for compatibility): vmnet cannot set the DHCP range start independently of the gateway."
+    },
+    "dhcpEnd": {
+      "type": "string",
+      "default": "192.168.168.254",
+      "description": "DHCP range end (vmnet built-in DHCP). Must be above gateway and in the same network. Not used if dhcpMode is off."
+    },
+    "dhcpMode": {
+      "type": "string",
+      "enum": ["vmnet", "off"],
+      "default": "vmnet",
+      "description": "DHCP mode. vmnet: built-in vmnet DHCPv4. off: no DHCP from vmnet, so a guest can serve it (host-only mode only). The daemon also accepts the aliases on, true, 1, yes, builtin, built-in (vmnet) and false, 0, no (off)."
+    },
+    "dhcpEnabled": {
+      "type": "boolean",
+      "description": "Legacy compatibility field. Prefer dhcpMode."
+    },
+    "socketGroup": {
+      "type": ["string", "null"],
+      "default": "staff",
+      "description": "Unix socket group for data/control sockets."
+    },
+    "stateDir": {
+      "type": "string",
+      "default": "/var/run/vmnetd",
+      "description": "Directory for runtime sockets and state files. When running as root it must be owned by root and not be group/other-writable."
+    }
+  }
+}

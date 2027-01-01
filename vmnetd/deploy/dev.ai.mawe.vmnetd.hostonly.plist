@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.ai.mawe.vmnetd.hostonly</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/opt/vmnetd/bin/vmnetd</string>
+        <string>--mode</string>
+        <string>host-only</string>
+        <string>--name</string>
+        <string>hostonly</string>
+        <string>--subnet</string>
+        <string>192.168.168.0</string>
+        <string>--mask</string>
+        <string>255.255.255.0</string>
+        <string>--gateway</string>
+        <string>192.168.168.1</string>
+        <string>--dhcp-end</string>
+        <string>192.168.168.254</string>
+        <string>--dhcp</string>
+        <string>vmnet</string>
+        <string>--socket-group</string>
+        <string>staff</string>
+        <string>--state-dir</string>
+        <string>/var/run/vmnetd</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+    <key>UserName</key>
+    <string>root</string>
+    <key>StandardOutPath</key>
+    <string>/var/log/vmnetd/hostonly.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/vmnetd/hostonly.stderr.log</string>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>
